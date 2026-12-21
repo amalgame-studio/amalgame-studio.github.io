@@ -275,3 +275,9 @@ body[data-page="g11"],.g11{--acc:#d8564a;--accfg:#1a0504}
 .faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";color:var(--acc);font-size:22px;line-height:1}
 .faq details[open] summary::after{content:"–"}
 .faq details p{margin:0 0 16px;color:var(--mute)}
+.redeem{align-self:center;padding:26px;border:1px solid var(--line);background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 14%,transparent),transparent 60%),var(--card)}
+.redeem label{display:block;font:600 12px/1 var(--fd);letter-spacing:.2em;text-transform:uppercase;color:var(--acc);margin-bottom:10px}
+.rrow{display:flex;gap:10px;flex-wrap:wrap}
+.rrow input{flex:1 1 200px;min-width:0;font:700 20px/1 var(--fd);letter-spacing:.14em;text-transform:uppercase;color:var(--fg);background:rgba(0,0,0,.35);border:1px dashed var(--acc);padding:14px 16px}
+.rrow input:focus{outline:2px solid var(--acc);outline-offset:2px}
+.rmsg{margin:12px 0 0;color:var(--mute);min-height:1.4em}
