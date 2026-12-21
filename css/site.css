@@ -266,7 +266,7 @@ body[data-page="g11"],.g11{--acc:#d8564a;--accfg:#1a0504}
 .gsh{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border:1px solid var(--line);text-decoration:none;transition:border-color .2s,transform .2s}
 .gsh:hover{border-color:var(--acc);transform:translateY(-2px)}
 .gsh img{width:100%;height:100%;object-fit:cover;object-position:left;display:block}
-.gshb{position:absolute;inset:auto 0 0 0;padding:26px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.88));display:grid;grid-template-columns:1fr auto;align-items:end;gap:2px 10px}
+.gshb{position:absolute;inset:auto 0 0 0;padding:34px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.82) 40%,rgba(0,0,0,.94));display:grid;grid-template-columns:1fr auto;align-items:end;gap:2px 10px}
 .gshb small{grid-column:1/-1;font:600 11px/1 var(--fd);letter-spacing:.18em;text-transform:uppercase;color:var(--acc)}
 .gshb b{font:700 20px/1.1 var(--fd);text-transform:uppercase;color:#fff}.gshb em{font:700 16px/1 var(--fd);font-style:normal;color:#fff;white-space:nowrap}
 .faq{margin-top:20px;display:grid;gap:10px;max-width:860px}
