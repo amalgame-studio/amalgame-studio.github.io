@@ -281,3 +281,8 @@ body[data-page="g11"],.g11{--acc:#d8564a;--accfg:#1a0504}
 .rrow input{flex:1 1 200px;min-width:0;font:700 20px/1 var(--fd);letter-spacing:.14em;text-transform:uppercase;color:var(--fg);background:rgba(0,0,0,.35);border:1px dashed var(--acc);padding:14px 16px}
 .rrow input:focus{outline:2px solid var(--acc);outline-offset:2px}
 .rmsg{margin:12px 0 0;color:var(--mute);min-height:1.4em}
+nav a.navdisc{display:inline-flex;align-items:center;gap:7px;color:#fff;background:#5865f2;border:1px solid #5865f2;padding:8px 12px;margin-left:6px}
+nav a.navdisc:hover{background:#4752c4;border-color:#4752c4}
+nav a.navdisc svg{flex:none}
+.btn svg{flex:none}
+@media (min-width:821px) and (max-width:1400px){nav a.navdisc span{display:none}nav a.navdisc{padding:8px 9px}}
