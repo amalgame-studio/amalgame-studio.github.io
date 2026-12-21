@@ -236,3 +236,12 @@ body[data-page="g11"],.g11{--acc:#d8564a;--accfg:#1a0504}
 .stack2 img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
 .gcard.wide .gimg img{object-position:left center}
 @media (min-width:821px) and (max-width:1400px){nav{gap:4px 15px}nav a{font-size:12.5px;letter-spacing:.1em}nav .grp{padding-left:9px}}
+.others .ogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:22px}
+.otile{position:relative;display:block;overflow:hidden;border:1px solid var(--line);background:var(--card);text-decoration:none;aspect-ratio:16/9;transition:border-color .2s,transform .2s}
+.otile:hover{border-color:var(--acc);transform:translateY(-2px)}
+.otile img{width:100%;height:100%;object-fit:cover;object-position:left;display:block;opacity:.85;transition:opacity .2s}
+.otile:hover img{opacity:1}
+.otile span{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.otile small{display:block;font:600 11px/1 var(--fd);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.otile b{display:block;font:700 20px/1.1 var(--fd);text-transform:uppercase;margin-top:4px;color:#fff}
+.disc .split{grid-template-columns:1fr}
