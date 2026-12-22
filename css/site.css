@@ -310,7 +310,7 @@ header.top.small{background:rgba(6,8,11,.92);box-shadow:0 8px 30px rgba(0,0,0,.4
 /* apparitions */
 .rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
 .rv.rvon{opacity:1;transform:none}
-.gcard.rv.in,.gsh.rv.in,.pack.rv.in,.feat.rv.in,.otile.rv.rvon{transition:opacity .7s,transform .25s}
+.gcard.rv.rvon,.gsh.rv.rvon,.pack.rv.rvon,.feat.rv.rvon,.otile.rv.rvon{transition:opacity .7s,transform .25s}
 
 /* bannières en zoom lent */
 .bimg.kb{overflow:hidden}
