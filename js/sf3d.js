@@ -44,10 +44,10 @@ if (host && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         float n(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z);}
         float fbm(vec3 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p*=2.03;a*=.5;}return v;}
         void main(){ vec3 p=normalize(vP); float lat=p.y; float sw=fbm(p*3.+vec3(t*.02,0,0));
-          float b=sin(lat*14.+sw*5.)*.5+.5; vec3 c1=vec3(.07,.18,.32), c2=vec3(.16,.55,.68), c3=vec3(.85,.6,.32);
+          float b=sin(lat*14.+sw*5.)*.5+.5; vec3 c1=vec3(.1,.25,.42), c2=vec3(.22,.66,.8), c3=vec3(.85,.6,.32);
           vec3 col=mix(c1,c2,b); col=mix(col,c3,smoothstep(.62,.9,fbm(p*6.+3.))*.55);
           float d=max(dot(vW,sun),0.); float rim=pow(1.-max(dot(vN,vec3(0,0,1)),0.),3.);
-          col=col*(.06+1.05*d)+vec3(.3,.75,1.)*rim*.55*(.3+d); gl_FragColor=vec4(col,1.); }`
+          col=col*(.12+1.35*d)+vec3(.3,.75,1.)*rim*.55*(.3+d); gl_FragColor=vec4(col,1.); }`
     }));
     pl.rotation.z = 0.35; scene.add(pl);
 
@@ -55,7 +55,7 @@ if (host && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const atm = new THREE.Mesh(new THREE.SphereGeometry(4.35, 64, 64), new THREE.ShaderMaterial({
       uniforms: { sun: { value: new THREE.Vector3(-1, .4, .6).normalize() } }, transparent: true, side: THREE.BackSide, blending: THREE.AdditiveBlending, depthWrite: false,
       vertexShader: `varying vec3 vN; varying vec3 vW; void main(){ vN=normalize(normalMatrix*normal); vW=normalize((modelMatrix*vec4(normal,0.)).xyz); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-      fragmentShader: `uniform vec3 sun; varying vec3 vN; varying vec3 vW; void main(){ float i=pow(.72-dot(vN,vec3(0,0,1)),3.2); float d=.35+.65*max(dot(-vW,sun)*-1.+.4,0.); gl_FragColor=vec4(vec3(.25,.7,1.)*i*1.6*d, i);}`
+      fragmentShader: `uniform vec3 sun; varying vec3 vN; varying vec3 vW; void main(){ float i=pow(.72-dot(vN,vec3(0,0,1)),3.2); float d=.35+.65*max(dot(-vW,sun)*-1.+.4,0.); gl_FragColor=vec4(vec3(.3,.78,1.)*i*2.2*d, i);}`
     }));
     scene.add(atm);
 
@@ -68,7 +68,7 @@ if (host && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const a = Math.random() * Math.PI * 2, r = 6.2 + Math.random() * 2.6 + (Math.random() < .5 ? 0 : Math.random() * .8);
       v.set(Math.cos(a) * r, (Math.random() - .5) * .35, Math.sin(a) * r);
       e.set(Math.random() * 6, Math.random() * 6, Math.random() * 6); q.setFromEuler(e);
-      const k = .02 + Math.pow(Math.random(), 3) * .12; s.set(k, k * (.6 + Math.random() * .8), k);
+      const k = .015 + Math.pow(Math.random(), 4) * .07; s.set(k, k * (.6 + Math.random() * .8), k);
       m.compose(v, q, s); belt.setMatrixAt(i, m);
     }
     const beltG = new THREE.Group(); beltG.add(belt); beltG.rotation.set(0.32, 0, 0.35); scene.add(beltG);
@@ -92,7 +92,7 @@ if (host && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     function fit() {
       const w = host.clientWidth, h = host.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h;
       const narrow = w / h < 1; cam.position.z = narrow ? 22 : 14; cam.updateProjectionMatrix();
-      const shift = narrow ? 0 : Math.min(5.5, (w / h - 1) * 3.2);
+      const shift = narrow ? 0 : Math.min(6.5, Math.max(4.2, (w / h - 1) * 4));
       pl.position.x = atm.position.x = beltG.position.x = shift; pl.position.y = atm.position.y = beltG.position.y = narrow ? 2.5 : 0;
     }
     fit(); addEventListener('resize', fit);
