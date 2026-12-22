@@ -385,3 +385,10 @@ header.top.small{background:rgba(6,8,11,.92);box-shadow:0 8px 30px rgba(0,0,0,.4
 .sffeat .btn.p{background:#4fc3d9;border-color:#4fc3d9;color:#04161a}
 @media (max-width:900px){.sffeat-in{grid-template-columns:minmax(0,1fr);gap:24px}}
 @media (prefers-reduced-motion:reduce){.bimg.kb img,.pdot,.sfdown span{animation:none}}
+/* boutique : visuels */
+.pack .gems{height:auto;margin:-6px 0 -4px}
+.pack .gems img{width:150px;height:150px;display:block;-webkit-mask-image:radial-gradient(circle,#000 52%,transparent 71%);mask-image:radial-gradient(circle,#000 52%,transparent 71%);transition:transform .35s;filter:drop-shadow(0 10px 18px rgba(79,195,247,.25))}
+.pack:hover .gems img{transform:scale(1.08) rotate(-2deg)}
+.offer{gap:16px}
+.oimg{width:110px;height:110px;flex:none;-webkit-mask-image:radial-gradient(circle,#000 52%,transparent 71%);mask-image:radial-gradient(circle,#000 52%,transparent 71%)}
+@media (max-width:520px){.offer{flex-wrap:wrap}.oimg{width:90px;height:90px}}
