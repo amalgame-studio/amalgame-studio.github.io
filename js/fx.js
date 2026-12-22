@@ -13,7 +13,7 @@
   if ('IntersectionObserver' in window && !reduce) {
     els.forEach(e => e.classList.add('rv'));
     const io = new IntersectionObserver(es => es.forEach(en => {
-      if (en.isIntersecting) { const el = en.target; const sib = [...el.parentElement.children].indexOf(el); el.style.transitionDelay = Math.min(sib, 6) * 70 + 'ms'; el.classList.add('in'); io.unobserve(el); }
+      if (en.isIntersecting) { const el = en.target; const sib = [...el.parentElement.children].indexOf(el); el.style.transitionDelay = Math.min(sib, 6) * 70 + 'ms'; el.classList.add('rvon'); io.unobserve(el); }
     }), { rootMargin: '0px 0px -8% 0px' });
     els.forEach(e => io.observe(e));
   }
